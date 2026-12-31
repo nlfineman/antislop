@@ -350,3 +350,106 @@ What changed: every claim about feelings and quality went. What the feature does
 I quit in March, eleven years in, with no job waiting. The money was fine. What I could not stand was the Sunday feeling, which had started arriving on Saturday morning. I noticed it the day my daughter asked why I was already sad and it was only breakfast.
 
 What changed: the staged candor, the contrast, the lone-expert setup, and the fragments went. The writer's own details carry the feeling, and the last line is something that happened.
+
+
+## Status, evidence, and the reader
+
+The following scenarios are fictional. Each includes enough reporting notes to support the rewrite.
+
+### An action with a remaining condition
+
+Notes: the city transit board oversees bus service. It approved a trial for routes J and K on Tuesday, to run through June. Council funding is pending.
+
+**Before**
+
+> A change to late-night service took another step Tuesday.
+
+**After**
+
+The city transit board, which oversees bus service, approved a trial of later buses on routes J and K through June. The city council still has to fund it.
+
+### A proposal is not a decision
+
+Notes: a project group recommended an August opening. The owner will vote on the recommendation in May.
+
+**Before**
+
+> The new facility will open in August, reflecting the group's commitment to growth.
+
+**After**
+
+The project group recommended opening the facility in August. The owner will vote on the plan in May.
+
+### A range with no scale
+
+Notes: the software can schedule crews and record audio in the field.
+
+**Before**
+
+> From scheduling excellence to creative audio solutions, the system has something for everyone.
+
+**After**
+
+Crews can use the software to schedule shifts and record audio in the field.
+
+### A claimed cause without a comparison
+
+Notes: the software launched in July. Paid accounts rose from 120 in June to 150 in August. No evidence establishes why.
+
+**Before**
+
+> The launch drove a surge in paid accounts.
+
+**After**
+
+The company released the software in July. Paid accounts rose from 120 in June to 150 in August. The figures do not establish why the number rose.
+
+### A claim about what people think
+
+Notes: seven of 10 customers asked for the return of a search filter, and the team restored it in the next release.
+
+**Before**
+
+> The team knew users were yearning for a more intuitive experience.
+
+**After**
+
+Seven of 10 customers asked the team to restore a search filter. The team put it back in the next release.
+
+### A pile of abstract nouns
+
+Notes: a team started recording interviews in one shared folder, replacing three separate folders.
+
+**Before**
+
+> The organization initiated the implementation of an enhanced collaboration process.
+
+**After**
+
+The team now records interviews in one shared folder instead of three separate folders.
+
+### A legitimate short sentence and contrast
+
+Notes: the test used two chargers. One disconnected at 40 percent, the other completed the charge. Preserve the distinction.
+
+**Before**
+
+> The first charger disconnected at 40 percent. The second completed the charge. That difference matters.
+
+**After**
+
+The first charger disconnected at 40 percent. The second completed the charge.
+
+The contrast is the result of the test. The last line of the draft adds no information.
+
+### A business note
+
+Notes: the manager needs a signed purchase order by Tuesday so the installer can start Wednesday. The recipient is responsible for the signature.
+
+**Before**
+
+> As we move forward with a seamless implementation, it would be great to align on next steps to ensure a successful rollout.
+
+**After**
+
+Could you sign the purchase order by Tuesday so the installer can start work Wednesday?
