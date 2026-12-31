@@ -121,6 +121,45 @@ class SlopcheckTests(unittest.TestCase):
         )
         self.assertEqual(errors(text), [])
 
+    def test_nested_fence_markers_do_not_close_code(self):
+        for opener, inner, closer in (
+            ("```python", "~~~", "```"),
+            ("````", "```", "````"),
+            ("```", "```text", "```"),
+            ("~~~", "```", "~~~~"),
+        ):
+            with self.subTest(opener=opener, inner=inner, closer=closer):
+                text = "\n".join((opener, inner, "This is a pivotal moment.",
+                                  closer, "This is a pivotal moment."))
+                found = errors(text)
+                self.assertTrue(found)
+                self.assertEqual({f["line"] for f in found}, {5})
+
+    def test_longer_closer_retains_prose_line(self):
+        text = "~~~\nThis is a pivotal moment.\n~~~~\nThis is a pivotal moment."
+        self.assertEqual({f["line"] for f in errors(text)}, {4})
+
+    def test_control_comment_inside_code_is_not_a_directive(self):
+        text = (
+            "```\n<!-- slopcheck-disable -->\nThis is a pivotal moment.\n"
+            "```\nThis is a pivotal moment.\n"
+        )
+        self.assertEqual({f["line"] for f in errors(text)}, {5})
+        text = "Run `slopcheck-disable` in this example.\nThis is a pivotal moment."
+        self.assertEqual({f["line"] for f in errors(text)}, {2})
+
+    def test_numeric_ranges_require_two_digits(self):
+        self.assertEqual(errors("Read pages 10–12 today."), [])
+        for text in ("The team hired 10– too many.", "The count was–10 in total."):
+            with self.subTest(text=text):
+                self.assertIn("dash", rules(text))
+
+    def test_punctuated_closers_are_detected(self):
+        for text in ("Full stop.", "That's it.", "Full stop. Sales rose.", "That's it!"):
+            with self.subTest(text=text):
+                self.assertIn("closer", rules(text))
+        self.assertNotIn("closer", rules("The train came to a full stop."))
+
     def test_disable_comment(self):
         text = "<!-- slopcheck-disable -->\nExperts say so.\n<!-- slopcheck-enable -->\n\nExperts say so.\n"
         found = slopcheck.check(text)
