@@ -38,13 +38,13 @@ The guide now includes a reader and genre check, factual status distinctions, la
 
 ## Checker audit and next tests
 
-These are findings from inspection of the checker at baseline commit `a68ae7ad545e6119b03974d078988ddc08394f27`. Treat code fixes as candidates until the Python test suite and targeted checks pass.
+These are findings from inspection of the checker at baseline commit `a68ae7ad545e6119b03974d078988ddc08394f27`. The first three findings were fixed in [PR #1](https://github.com/nlfineman/antislop/pull/1), with the Python test suite and CLI checks passing in [CI run 53029111961](https://github.com/nlfineman/antislop/actions/runs/53029111961). The remaining items are candidates for further work.
 
 | Priority | Finding | Acceptance test |
 | --- | --- | --- |
-| 1 | Fenced code currently toggles on any marker character and length; a shorter or different marker inside code may resume linting. Control comments inside code may also change lint state. | Different marker, shorter marker, marker followed by text, longer valid closer, and a control-comment string inside a fence. Verify the following prose still reports its correct line. |
-| 1 | The numeric range exception in the dash regex accepts a digit on either side rather than requiring digits on both sides. | A numeric range is allowed; an adjacent digit alone should not permit punctuation. |
-| 1 | Some fixed phrases already end with punctuation, then use a word boundary. A phrase followed by whitespace can escape the intended check. | Test each affected closer at the end of a sentence and before another sentence; preserve ordinary phrases in longer sentences. |
+| Fixed | Fenced code currently toggles on any marker character and length; a shorter or different marker inside code may resume linting. Control comments inside code may also change lint state. | Different marker, shorter marker, marker followed by text, longer valid closer, and a control-comment string inside a fence. Verify the following prose still reports its correct line. |
+| Fixed | The numeric range exception in the dash regex accepts a digit on either side rather than requiring digits on both sides. | A numeric range is allowed; an adjacent digit alone should not permit punctuation. |
+| Fixed | Some fixed phrases already end with punctuation, then use a word boundary. A phrase followed by whitespace can escape the intended check. | Test each affected closer at the end of a sentence and before another sentence; preserve ordinary phrases in longer sentences. |
 | 2 | Inline code, Markdown link targets and quotations are handled by short regexes. Nested parentheses, multiple backticks and multi-line quotes need more precise handling. | Create fixtures with nested links, quoted strings, wrapped speech and actual prose immediately after excluded text. Do not claim complete Markdown support. |
 | 2 | Hard word checks can match exact organization names, literal uses, and technical vocabulary. | Build a false-positive corpus and test exact names and genuine terms alongside comparable generic filler. Change severity or scoping only when evidence supports it. |
 | 2 | Fragment and repeated-opener checks use length and punctuation as substitutes for meaning. | Compare true sentence fragments to valid short sentences, names and acronyms, and intentional repetition. |
@@ -59,3 +59,7 @@ These are findings from inspection of the checker at baseline commit `a68ae7ad54
 5. Run `python3 tools/test_slopcheck.py` and targeted CLI tests before changing checker behavior. Review changes to the guide and examples alongside the checks.
 6. Keep updates small enough to review and reverse. Do not issue a new commit simply because another day passed.
 7. Maintain a dated history of substantive changes and sources. Review the effects on existing users before removing or changing rule identifiers.
+
+## Repository-wide reuse
+
+The upstream source folders retain their individual licenses. No repository-root license was found at the start of the audit. The owner should clarify the intended license of the project's original guide and checker before encouraging redistribution or forks. Do not change licensing terms without the owner's decision.
