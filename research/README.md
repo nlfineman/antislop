@@ -62,4 +62,4 @@ These are findings from inspection of the checker at baseline commit `a68ae7ad54
 
 ## Repository-wide reuse
 
-The upstream source folders retain their individual licenses. No repository-root license was found at the start of the audit. The owner should clarify the intended license of the project's original guide and checker before encouraging redistribution or forks. Do not change licensing terms without the owner's decision.
+The owner approved adding an explicit license on December 31, 2026. The original project code and documentation are now covered by the [MIT License](../LICENSE). The upstream source folders retain their individual copyright and license notices. Additional linked projects are not licensed by this repository. Future maintenance must retain attribution and respect applicable third-party terms.
