@@ -82,3 +82,7 @@ All four are MIT licensed. The copies in `sources/` are unmodified and each fold
 | [berelevant-ai/slopless](https://github.com/berelevant-ai/slopless) | websmasher / berelevant.ai | `abfe9b99021c` | The mechanical linter. Only its README and license are copied here. |
 
 To refresh from upstream, replace the files in `sources/` with the current versions, update the commit column, and review `ANTI-SLOP.md` against whatever changed.
+
+## License
+
+The original project code and documentation are available under the [MIT License](LICENSE). The source materials in `sources/` retain their respective copyright and license notices; preserve those notices when reusing the material. See the source credits above and the licenses for [Humanizer](sources/humanizer/LICENSE), [no-ai-slop](sources/no-ai-slop/LICENSE), [stop-slop](sources/stop-slop/LICENSE), and [slopless](sources/slopless/LICENSE).
