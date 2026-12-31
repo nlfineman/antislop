@@ -1,6 +1,6 @@
 # antislop
 
-Rules that keep prose from reading as machine-written. Four open-source guides are merged here into one file that a writing or editing agent can load.
+Rules that keep prose from reading as machine-written. Four open-source guides are merged here into a core file that a writing or editing agent can load. Additional research and comparison tools are indexed separately.
 
 ## What to load
 
@@ -10,6 +10,7 @@ Rules that keep prose from reading as machine-written. Four open-source guides a
 | [examples/before-after.md](examples/before-after.md) | Worked rewrites for each pattern. Load it with the rules. |
 | [tools/slopcheck.py](tools/slopcheck.py) | A checker that fails a draft containing the patterns. |
 | [sources/](sources/) | The four original guides, unmodified, with their licenses. Reference only. |
+| [research/README.md](research/README.md) | Additional projects and editorial references, research decisions, and the audit backlog. |
 
 `ANTI-SLOP.md` is plain Markdown with no tool-specific syntax, so it works with any model.
 
@@ -47,11 +48,11 @@ It prints each finding with its line, column, and rule, and exits `0` when the d
 | `--list-rules` | Print every rule id |
 | `-` | Read from standard input |
 
-The checker skips code, link targets, blockquotes, and text inside double quotation marks, so quoted speech is never flagged. It also skips separator lines made of dashes, and a dash that only introduces a short sign-off, dateline, or source credit at the end of a line ("[Title](url) — Reuters"), so newsletter templates do not trip the dash rule. A dash inside a sentence is still an error. To exempt a passage, put `<!-- slopcheck-disable -->` before it and `<!-- slopcheck-enable -->` after it.
+The checker masks common Markdown code, link targets, blockquotes, and same-line double-quoted text. It is not a full Markdown parser; inspect findings that involve nested markup, quoted speech, or proper names. It also skips separator lines made of dashes, and a dash that only introduces a short sign-off, dateline, or source credit at the end of a line ("[Title](url) — Reuters"), so newsletter templates do not trip the dash rule. A dash inside a sentence is still an error. To exempt a passage, put `<!-- slopcheck-disable -->` before it and `<!-- slopcheck-enable -->` after it.
 
-To use it with a writing agent, tell the agent: "After drafting, run `python3 tools/slopcheck.py --json` on the draft and revise until it exits 0. Do not use `--ignore` or the disable comment to pass."
+To use it with a writing agent, tell the agent: "After drafting, run `python3 tools/slopcheck.py --json draft.md` on the draft and revise until it exits 0. Do not use `--ignore` or the disable comment to pass."
 
-A clean result means the listed patterns are absent. It does not mean the writing is good, and it cannot tell whether a sentence says anything. The rules and examples cover what a pattern match cannot.
+A clean result means the implemented checks found no matches. It does not mean the writing is good or establish who wrote it. A reviewer should check each finding against the intended reader, facts, and voice. The rules and examples cover issues a pattern match cannot assess.
 
 Run the checker's own tests with:
 
@@ -75,7 +76,7 @@ All four are MIT licensed. The copies in `sources/` are unmodified and each fold
 
 | Source | Author | Copied at commit | What it contributed |
 | --- | --- | --- | --- |
-| [blader/humanizer](https://github.com/blader/humanizer) | Siqi Chen | `b48c832f0f80` | The ranking of tells by strength, the explanation of why models write this way, borrowed authority, vague connection, the fact-preservation check. Its patterns derive from Wikipedia's "Signs of AI writing". |
+| [blader/humanizer](https://github.com/blader/humanizer) | Siqi Chen | `4440bf266fc1` | The ranking of tells by strength, the explanation of why models write this way, borrowed authority, vague connection, the fact-preservation check, audience-specific editing and preserving the writer's position. Its patterns derive from Wikipedia's "Signs of AI writing". |
 | [petergyang/no-ai-slop](https://github.com/petergyang/no-ai-slop) | Peter Yang | `000650b15698` | Voice preservation, the minimum effective edit, the portability test, colon reveals, synonym cycling, detection mode. |
 | [hardikpandya/stop-slop](https://github.com/hardikpandya/stop-slop) | Hardik Pandya | `8da1f030185b` | False agency, vague declaratives, the phrase lists, the quick checks. |
 | [berelevant-ai/slopless](https://github.com/berelevant-ai/slopless) | websmasher / berelevant.ai | `abfe9b99021c` | The mechanical linter. Only its README and license are copied here. |
