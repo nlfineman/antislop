@@ -1,0 +1,22 @@
+name: Slopcheck
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4.3.1
+        with:
+          persist-credentials: false
+      - name: Run standard-library tests
+        run: python3 tools/test_slopcheck.py
+      - name: Check entry points
+        run: |
+          python3 tools/slopcheck.py --list-rules
+          python3 tools/slopcheck.py --json README.md ANTI-SLOP.md examples/before-after.md
