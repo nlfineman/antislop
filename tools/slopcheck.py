@@ -35,7 +35,7 @@ def alt(*items):
 # (rule id, severity, compiled pattern, message)
 RULES = [
     ("dash", ERROR,
-     re.compile(r"—|(?<!\d)–(?!\d)|(?<=\s)--(?=\s)"),
+     re.compile(r"—|(?<!\d)–|–(?!\d)|(?<=\s)--(?=\s)"),
      "Dash used as punctuation. Use a period, comma, colon, or parentheses."),
 
     ("contrast", ERROR,
@@ -56,10 +56,11 @@ RULES = [
 
     ("closer", ERROR,
      re.compile(alt(
-         r"let that sink in", r"read that again", r"full stop\.",
-         r"that" + AP + r"s it\.", r"that(?: is|" + AP + r"s) the (?:real|whole) \w+",
+         r"let that sink in", r"read that again",
+         r"that(?: is|" + AP + r"s) the (?:real|whole) \w+",
          r"only time will tell", r"(?:it )?remains to be seen",
-         r"and that" + AP + r"s (?:okay|ok)\b"), I),
+         r"and that" + AP + r"s (?:okay|ok)\b")
+         + r"|" + START + r"(?:full stop|that" + AP + r"s it)(?=[.!?]|$)", I),
      "Closer that repeats or stalls. End on the last concrete fact."),
 
     ("run-up", ERROR,
@@ -235,28 +236,46 @@ def mask_line(line):
     return line
 
 
+# Ordinary top-level CommonMark fences, not a full Markdown parser.
+FENCE = re.compile(r"^ {0,3}(`{3,}|~{3,})(.*)$")
+CONTROL = re.compile(r"^\s*<!--\s*slopcheck-(disable|enable)(?:\s*:\s*.*?)?\s*-->\s*$")
+
+
 def prepare(text):
-    """Return a list of masked lines, same length and numbering as the input."""
-    out, in_code, disabled = [], False, False
+    """Return masked lines, retaining input line numbering."""
+    out, fence, disabled = [], None, False
     for raw in text.split("\n"):
         stripped = raw.strip()
-        if re.match(r"^(```|~~~)", stripped):
-            in_code = not in_code
+        marker = FENCE.match(raw)
+        if fence is not None:
+            # Inside code, only a long enough matching fence with no info
+            # string can close it. Comment-like text is also just code.
+            if marker:
+                run, rest = marker.groups()
+                if run[0] == fence[0] and len(run) >= len(fence) and not rest.strip():
+                    fence = None
             out.append("")
             continue
-        if "slopcheck-disable" in raw:
-            disabled = True
-        if "slopcheck-enable" in raw:
-            disabled = False
+        control = CONTROL.fullmatch(raw)
+        if control:
+            disabled = control.group(1) == "disable"
             out.append("")
             continue
-        if (in_code or disabled or stripped.startswith(">") or stripped.startswith("<!--")
+        if disabled:
+            out.append("")
+            continue
+        if marker:
+            run, rest = marker.groups()
+            if run[0] != "`" or "`" not in rest:
+                fence = run
+                out.append("")
+                continue
+        if (stripped.startswith(">") or stripped.startswith("<!--")
                 or SEPARATOR.fullmatch(stripped)):
             out.append("")
             continue
         out.append(mask_line(raw))
     return out
-
 
 def paragraphs(lines):
     """Yield (first line number, text) for each run of non-empty lines."""
