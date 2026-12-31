@@ -47,7 +47,7 @@ A pattern is an editorial signal, not evidence of who wrote the passage. A human
 
 "It's not X, it's Y." "The question isn't X. It's Y." "Not just X but Y." "This does not mean X. It means Y." "Not because X, but because Y." "X rather than Y." "Stops being X and starts being Y." A clipped negative tail such as ", no guessing".
 
-The negative half names something nobody claimed so the positive half sounds bigger. State Y. Keep a contrast only when the negative half corrects something readers were told, and say who told them.
+An empty negative half names something nobody claimed so the positive half sounds bigger. State Y. Keep a contrast when both halves carry information, a genuine tradeoff exists, or the negative half corrects something readers were told; attribute the correction when needed.
 
 The same applies to negative lists: "Not a tax. Not a fee. A toll." Say it is a toll.
 
@@ -55,7 +55,7 @@ The same applies to negative lists: "Not a tax. Not a fee. A toll." Say it is a 
 
 A one-sentence paragraph restating the paragraph above it. "That is the real story." "Let that sink in." "Read that again." "Full stop." A line after a number or example explaining what it showed. A cute metaphor or aphorism as the last line. The same style of closer under every section.
 
-Delete the closer and end on the last concrete fact or consequence. Do not rewrite it into a better aphorism. A strong ending is a specific consequence, a date, a figure, or a named person's next move. "Only time will tell" and "It remains to be seen" fail for the same reason a mic-drop does.
+Delete a redundant closer and end on the last concrete fact or consequence. Do not replace an empty summary with a new aphorism. A strong ending is a specific consequence, a date, a figure, or a named person's next move. "Only time will tell" and "It remains to be seen" fail for the same reason a mic-drop does.
 
 If a line reads like a pull quote, check whether it carries a fact. If it does not, cut it.
 
@@ -139,7 +139,7 @@ Use is, are, has.
 
 "The decision emerged." "The market punished." "The data tells us." "The culture shifted." "The complaint became a lawsuit."
 
-Name who decided, who sold, who read the data, who sued. This is an accuracy rule as much as a style rule: it tells the reader who is responsible. Use the passive only when the actor is unknown.
+Name who decided, who sold, who read the data, who sued. This is an accuracy rule as much as a style rule: it tells the reader who is responsible. Keep the passive when the actor is unknown, irrelevant, or the object of the action is the reason for the sentence.
 
 ### Sweeping claims
 
@@ -232,7 +232,7 @@ A list of three adjectives or three parallel examples is a tell when the meaning
 
 ### Sentence and paragraph shape
 
-- Do not let three sentences in a row share a length or an opening word.
+- Check three consecutive sentences of similar length or with the same opening word for mechanical repetition. Keep deliberate rhythm that serves the meaning.
 - Do not end every paragraph on a short punchy line. Most paragraphs should end on information.
 - Do not stack short sentences for drama.
 - Do not give every section the same internal skeleton. If each one opens with a wry observation and closes with a twist, readers notice by the third.
@@ -283,7 +283,7 @@ When asked whether copy reads as machine-written, name each pattern, quote the l
 
 ## 9. Final pass
 
-Search the finished copy for each of these. Any hit is a fix.
+Search the finished copy for each of these. Read the surrounding passage before deciding whether a hit needs a fix. Preserve accurate terms, meaningful contrasts, deliberate voice, and necessary attribution.
 
 - An em dash or en dash used as punctuation.
 - "not" followed within a sentence or two by "it's", "it is", "but", or "rather".
