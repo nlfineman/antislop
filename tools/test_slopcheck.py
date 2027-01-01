@@ -1,6 +1,8 @@
 #!/usr/bin/env python3
 """Tests for slopcheck. Run: python3 tools/test_slopcheck.py"""
 import os
+import json
+import subprocess
 import sys
 import unittest
 
@@ -121,6 +123,23 @@ class SlopcheckTests(unittest.TestCase):
         )
         self.assertEqual(errors(text), [])
 
+    def test_inline_code_matches_equal_delimiter_lengths(self):
+        cases = (
+            ("Run ``delve `marker` tail`` before lunch.", []),
+            ("Run `delve` then delve again.", [18]),
+            ("``delve``` then delve.", [3, 17]),
+            ("Run ``delve then `delve` again.", [7]),
+            ("Run ``delve`` then delve.", [20]),
+            (r"Run \`delve then `leverage` today.", [7]),
+            (r"Run `delve\` then delve.", [19]),
+            (r"Run \``delve` then delve.", [20]),
+        )
+        for text, columns in cases:
+            with self.subTest(text=text):
+                found = [f for f in errors(text) if f["rule"] == "banned-word"]
+                self.assertEqual([f["col"] for f in found], columns)
+                self.assertEqual(len(slopcheck.mask_code_spans(text)), len(text))
+
     def test_nested_fence_markers_do_not_close_code(self):
         for opener, inner, closer in (
             ("```python", "~~~", "```"),
@@ -169,6 +188,28 @@ class SlopcheckTests(unittest.TestCase):
         found = [f for f in slopcheck.check("A fine line.\n\nThe team will leverage it.\n")
                  if f["rule"] == "banned-word"]
         self.assertEqual((found[0]["line"], found[0]["col"]), (3, 15))
+
+    def test_inline_code_cli_contract(self):
+        for text, code, columns in (
+            ("The House approved the bill Tuesday. The Senate has not voted.", 0, []),
+            ("The team will delve into the accounts tomorrow.", 1, [15]),
+            ("Run ``delve `marker` tail`` before lunch.", 0, []),
+            ("Run `delve` then delve again.", 1, [18]),
+        ):
+            with self.subTest(text=text):
+                result = subprocess.run(
+                    [sys.executable, os.path.join(HERE, "slopcheck.py"), "--json", "-"],
+                    input=text, capture_output=True, text=True,
+                )
+                self.assertEqual(result.returncode, code)
+                output = json.loads(result.stdout)
+                self.assertEqual(set(output), {"errors", "warnings", "findings"})
+                self.assertEqual(output["errors"], len(columns))
+                self.assertEqual([f["col"] for f in output["findings"]], columns)
+                for finding in output["findings"]:
+                    self.assertEqual(set(finding), {
+                        "file", "rule", "severity", "line", "col", "message", "text"
+                    })
 
     def test_exit_codes(self):
         clean = os.path.join(ROOT, "README.md")
