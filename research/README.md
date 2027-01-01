@@ -1,6 +1,6 @@
 # Research and maintenance
 
-Reviewed December 31, 2026.
+Reviewed January 1, 2027.
 
 This index records additional references, what they contribute, and ideas that still need evaluation. The main guide remains [ANTI-SLOP.md](../ANTI-SLOP.md). The linked projects are not bundled dependencies, and linking does not imply endorsement or permission to copy their contents.
 
@@ -23,12 +23,18 @@ This index records additional references, what they contribute, and ideas that s
 | [milock/humanizer](https://github.com/milock/humanizer) | Separates structural and vocabulary checks, with adjustments for genre and voice. | Compare its category design to the guide's editorial checks before adopting any new rules. |
 | [proselint](https://github.com/amperser/proselint) | A general prose checker focused on usage and editorial advice. | Compare findings on a shared set of original passages; avoid importing redundant checks. |
 | [write-good](https://github.com/btford/write-good) | A small English prose checker aimed at familiar writing problems. | Compare weak phrasing and redundancy checks, without assuming every passive construction or common phrase is wrong. |
+| [markdown-it-py](https://github.com/executablebooks/markdown-it-py/tree/08b742a244a729969f627d749039567b9f5789ed) (MIT) | CommonMark tokenization and extensible syntax. | Reference for checking Markdown behavior; do not introduce a parser dependency just to match a single line. |
+| [slopscore](https://github.com/jman4162/slopscore/tree/c4573933bb7fd0a76c0374abf6b539750cbca510) (MIT) | Evidence spans and a declared comparison against competent and non-native English. | Study its false-positive evaluation, not its numerical score. |
+| [sloplint](https://github.com/benjaminjackson/sloplint/tree/8372458070ce72ef2b733ace8283666ad598f255) (MIT) | Separates deterministic matches from editorial judgment and gives context with each match. | Compare duplication within a sentence and supported versus unsupported emphasis. Its optional judge sends material to an external service; keep comparisons local. |
+| [Slop Cop](https://github.com/howshannon/slop-cop/tree/3debbc34abe0926a90a7e2e5c41c1f18cfb9c0db) (MIT) | Explicit exclusions for quotations, names and specialized language. | Consider paired legitimate-use examples; do not adopt numerical grading. |
 
 No code or guide text from these additional projects is included. Confirm the applicable license and preserve required notices before copying anything.
 
 ## Evidence and editorial references
 
 - [National Archives plain writing checklist](https://www.archives.gov/open/plain-writing/checklist.html): lead with the material that helps the audience understand or act, use appropriate vocabulary, and organize the piece for its reader.
+- [Digital.gov on jargon](https://digital.gov/guides/plain-language/principles/avoid-jargon/): use language appropriate to the reader and explain necessary specialized terms rather than deleting accurate names.
+- [CommonMark inline code](https://spec.commonmark.org/0.31.2/#code-spans): match runs of equal length; an unmatched opener is ordinary text.
 - [CommonMark fenced code specification](https://spec.commonmark.org/0.31.2/#fenced-code-blocks): a reference for matching opening and closing fences without treating code as prose.
 - [Kobak et al., Science Advances, 2025](https://doi.org/10.1126/sciadv.adt3813): studies vocabulary shifts in over 15 million biomedical abstracts. The results are useful as candidate signals, not universal language rules. A frequency change in one corpus cannot identify who wrote an individual article, and discipline-specific words may be necessary.
 
@@ -45,10 +51,17 @@ These are findings from inspection of the checker at baseline commit `a68ae7ad54
 | Fixed | Fenced code currently toggles on any marker character and length; a shorter or different marker inside code may resume linting. Control comments inside code may also change lint state. | Different marker, shorter marker, marker followed by text, longer valid closer, and a control-comment string inside a fence. Verify the following prose still reports its correct line. |
 | Fixed | The numeric range exception in the dash regex accepts a digit on either side rather than requiring digits on both sides. | A numeric range is allowed; an adjacent digit alone should not permit punctuation. |
 | Fixed | Some fixed phrases already end with punctuation, then use a word boundary. A phrase followed by whitespace can escape the intended check. | Test each affected closer at the end of a sentence and before another sentence; preserve ordinary phrases in longer sentences. |
-| 2 | Inline code, Markdown link targets and quotations are handled by short regexes. Nested parentheses, multiple backticks and multi-line quotes need more precise handling. | Create fixtures with nested links, quoted strings, wrapped speech and actual prose immediately after excluded text. Do not claim complete Markdown support. |
+| 2 | Same-line inline code now matches equal-length backtick runs. Multi-line spans, nested Markdown link targets and quotations still need more precise handling. | Create fixtures with nested links, quoted strings, wrapped speech and actual prose immediately after excluded text. Do not claim complete Markdown support. |
 | 2 | Hard word checks can match exact organization names, literal uses, and technical vocabulary. | Build a false-positive corpus and test exact names and genuine terms alongside comparable generic filler. Change severity or scoping only when evidence supports it. |
 | 2 | Fragment and repeated-opener checks use length and punctuation as substitutes for meaning. | Compare true sentence fragments to valid short sentences, names and acronyms, and intentional repetition. |
 | 2 | Rules that inspect paragraph structure cannot reliably identify factual meaning or causal support through regex alone. | Keep semantic review in the guide and evaluate it with paired examples and a review checklist. |
+
+## January 1, 2027 review
+
+- The four existing upstream revisions are unchanged from December 31.
+- The same-line code-span correction preserves columns and recognizes escaped opening backticks. Unmatched delimiters remain prose. No new dependencies, rule IDs, rule severities or JSON fields.
+- Added original paired examples for an accurate service name versus generic promotion, and duplicated verbs that make one event sound like two. These are editorial guidance; no new automatic word bans.
+- Retain the pending audit of false positives on established terminology, nested links, multi-line markup and intentional repetition. Comparison repositories are references only, not installed or executed.
 
 ## Maintenance procedure
 
