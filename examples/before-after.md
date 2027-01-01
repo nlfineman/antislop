@@ -453,3 +453,38 @@ Notes: the manager needs a signed purchase order by Tuesday so the installer can
 **After**
 
 Could you sign the purchase order by Tuesday so the installer can start work Wednesday?
+
+
+### Two verbs, one event
+
+Notes: the agency published a public report Tuesday; no separate release event is documented.
+
+**Before**
+
+> The agency released and made public the report Tuesday.
+
+**After**
+
+The agency published the report Tuesday.
+
+Keep both actions when the agency sent the report privately Monday and published it Tuesday: those are two separate facts.
+
+### A necessary service name versus empty promotion
+
+Notes: the county paid for 48 placements in its "foster care" program last year. A separate grant paid for two evening classes at its library.
+
+**Keep**
+
+> The county paid for 48 foster care placements last year.
+
+The name of the service is accurate and necessary. A checker may flag it; that is a finding for review, not an instruction to change the service name.
+
+**Before**
+
+> The grant will foster a vibrant ecosystem of community learning.
+
+**After**
+
+The grant paid for two evening classes at the library.
+
+This uses the actual funded activity, rather than a generic promise. If the notes provided no details about the grant, ask for them or remove the claim.

@@ -225,10 +225,43 @@ def mask_attribution(line):
     return QUOTE_CREDIT.sub(lambda m: m.group(0)[:-1] + " ", line)
 
 
+def mask_code_spans(line):
+    """Mask ordinary same-line code spans, retaining every source column."""
+    runs = list(re.finditer(r"`+", line))
+    # Index the next run of each length once. An unsuccessful opener must
+    # leave the remaining runs available as potential openers in their own right.
+    following = {}
+    closers = [None] * len(runs)
+    for i in range(len(runs) - 1, -1, -1):
+        length = len(runs[i].group())
+        closers[i] = (following.get(length), following.get(length - 1))
+        following[length] = i
+
+    masked = list(line)
+    i = 0
+    while i < len(runs):
+        start = runs[i].start()
+        # Outside code, an odd number of backslashes escapes the first
+        # backtick only. Inside code, even escaped backticks are literal.
+        before = start
+        while before and line[before - 1] == "\\":
+            before -= 1
+        escaped = (start - before) % 2
+        closer = closers[i][escaped]
+        if closer is None or len(runs[i].group()) <= escaped:
+            i += 1
+            continue
+        start += escaped
+        end = runs[closer].end()
+        masked[start:end] = " " * (end - start)
+        i = closer + 1
+    return "".join(masked)
+
+
 def mask_line(line):
     """Replace text that must not be checked with spaces, keeping columns."""
     line = mask_attribution(line)
-    line = re.sub(r"`[^`]*`", blank, line)
+    line = mask_code_spans(line)
     line = re.sub(r"\]\([^)]*\)", blank, line)
     line = re.sub(r"https?://\S+", blank, line)
     line = re.sub(r'"[^"]*"', blank, line)

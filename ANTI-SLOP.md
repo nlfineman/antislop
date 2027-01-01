@@ -192,6 +192,14 @@ Treat the following as high-priority editing candidates, not a reason to corrupt
 
 delve, tapestry, testament, landscape (abstract), realm, beacon, interplay, intricate, intricacies, multifaceted, meticulous, pivotal, paramount, crucial, robust (figurative), vibrant, transformative, groundbreaking, cutting-edge, game changer, paradigm shift, leverage, utilize, facilitate, foster, empower, streamline, harness, elevate, embark, supercharge, showcase, underscore (verb), highlight (verb), garner, bolster, enhance, ever-evolving, navigate (figurative), unpack, lean into, double down, deep dive, circle back, moving forward, going forward, quietly (as in "quietly rolled out", unless secrecy is the reported fact).
 
+### One fact dressed up as two
+
+A pair of verbs or nouns can give one observation the appearance of two separate findings. Check whether each item changes what the reader knows. For example, "The report was released and made public on Tuesday" describes one event if release and publication were the same action. Say it was published Tuesday. Keep both when they describe separate events, such as a report delivered privately Monday and published Tuesday.
+
+### Preserve terms with a literal or established meaning
+
+Treat the word in its sentence, not in isolation. "Foster care" names a service; "financial leverage" can name a defined measure. Neither should become a made-up synonym to pass a checker. When a term will be unfamiliar, explain it accurately near its first use. If a checker flags an indispensable term, retain it and report the finding for human review instead of changing the fact or silently suppressing the rule.
+
 ### Context-sensitive candidates
 
 seamless, meaningful, impactful, compelling, actionable, strategic, dynamic, innovative, efficient, scalable, holistic, comprehensive, thoughtfully, intentionally, notably.
