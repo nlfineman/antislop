@@ -488,3 +488,18 @@ The name of the service is accurate and necessary. A checker may flag it; that i
 The grant paid for two evening classes at the library.
 
 This uses the actual funded activity, rather than a generic promise. If the notes provided no details about the grant, ask for them or remove the claim.
+
+
+### More approvals, lower approval rate
+
+Notes: in January, the office approved 20 of 100 applications. In February, it approved 30 of 200. The counts cover the same service and two full months.
+
+**Before**
+
+> The share of applications approved climbed 50% in February.
+
+**After**
+
+The office approved 30 of 200 applications in February, up from 20 of 100 in January. The approval rate fell from 20% to 15%.
+
+The approval count rose by 50%, but the rate fell by five percentage points (a relative decline of 25%). A sentence about the count alone can be accurate; include both denominators when the reader could otherwise infer greater likelihood of approval.
