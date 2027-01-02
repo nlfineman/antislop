@@ -1,6 +1,6 @@
 # Research and maintenance
 
-Reviewed January 1, 2027.
+Reviewed January 2, 2027.
 
 This index records additional references, what they contribute, and ideas that still need evaluation. The main guide remains [ANTI-SLOP.md](../ANTI-SLOP.md). The linked projects are not bundled dependencies, and linking does not imply endorsement or permission to copy their contents.
 
@@ -27,6 +27,7 @@ This index records additional references, what they contribute, and ideas that s
 | [slopscore](https://github.com/jman4162/slopscore/tree/c4573933bb7fd0a76c0374abf6b539750cbca510) (MIT) | Evidence spans and a declared comparison against competent and non-native English. | Study its false-positive evaluation, not its numerical score. |
 | [sloplint](https://github.com/benjaminjackson/sloplint/tree/8372458070ce72ef2b733ace8283666ad598f255) (MIT) | Separates deterministic matches from editorial judgment and gives context with each match. | Compare duplication within a sentence and supported versus unsupported emphasis. Its optional judge sends material to an external service; keep comparisons local. |
 | [Slop Cop](https://github.com/howshannon/slop-cop/tree/3debbc34abe0926a90a7e2e5c41c1f18cfb9c0db) (MIT) | Explicit exclusions for quotations, names and specialized language. | Consider paired legitimate-use examples; do not adopt numerical grading. |
+| [Unswell](https://github.com/stokaro/unswell/tree/e3b0c49c87b6b95c8b8eb0efc899411ecba20781) (MIT) | Offline deterministic findings and separate optional model review; an alpha-stage project documents acceptance limits. | Compare its location-specific findings and evaluation design, not its authorship-adjacent index or model-dependent scores. |
 
 No code or guide text from these additional projects is included. Confirm the applicable license and preserve required notices before copying anything.
 
@@ -34,6 +35,9 @@ No code or guide text from these additional projects is included. Confirm the ap
 
 - [National Archives plain writing checklist](https://www.archives.gov/open/plain-writing/checklist.html): lead with the material that helps the audience understand or act, use appropriate vocabulary, and organize the piece for its reader.
 - [Digital.gov on jargon](https://digital.gov/guides/plain-language/principles/avoid-jargon/): use language appropriate to the reader and explain necessary specialized terms rather than deleting accurate names.
+- [UK Government Analysis Function, communicating quality, uncertainty and change](https://analysisfunction.civilservice.gov.uk/policy-store/communicating-quality-uncertainty-and-change/) (2018 guidance, currently under review): distinguish absolute and relative changes and explain the comparison and its limitations.
+- [Rallapalli et al., 2026 preprint](https://arxiv.org/abs/2604.14111): across 11 models, eight genres and four decoding strategies, genre had a substantial influence on linguistic features. This supports genre-matched editorial tests, not an authorship score or new automatic bans.
+- [CommonMark links](https://spec.commonmark.org/0.31.2/#links): distinguish visible labels from balanced or escaped destination syntax and optional titles.
 - [CommonMark inline code](https://spec.commonmark.org/0.31.2/#code-spans): match runs of equal length; an unmatched opener is ordinary text.
 - [CommonMark fenced code specification](https://spec.commonmark.org/0.31.2/#fenced-code-blocks): a reference for matching opening and closing fences without treating code as prose.
 - [Kobak et al., Science Advances, 2025](https://doi.org/10.1126/sciadv.adt3813): studies vocabulary shifts in over 15 million biomedical abstracts. The results are useful as candidate signals, not universal language rules. A frequency change in one corpus cannot identify who wrote an individual article, and discipline-specific words may be necessary.
@@ -51,7 +55,7 @@ These are findings from inspection of the checker at baseline commit `a68ae7ad54
 | Fixed | Fenced code currently toggles on any marker character and length; a shorter or different marker inside code may resume linting. Control comments inside code may also change lint state. | Different marker, shorter marker, marker followed by text, longer valid closer, and a control-comment string inside a fence. Verify the following prose still reports its correct line. |
 | Fixed | The numeric range exception in the dash regex accepts a digit on either side rather than requiring digits on both sides. | A numeric range is allowed; an adjacent digit alone should not permit punctuation. |
 | Fixed | Some fixed phrases already end with punctuation, then use a word boundary. A phrase followed by whitespace can escape the intended check. | Test each affected closer at the end of a sentence and before another sentence; preserve ordinary phrases in longer sentences. |
-| 2 | Same-line inline code now matches equal-length backtick runs. Multi-line spans, nested Markdown link targets and quotations still need more precise handling. | Create fixtures with nested links, quoted strings, wrapped speech and actual prose immediately after excluded text. Do not claim complete Markdown support. |
+| 2 | Same-line inline code now matches equal-length backtick runs. Recognized same-line links now handle balanced and escaped destination parentheses; multi-line spans, complex nested markup and quotations still need more precise handling. | Create fixtures with nested links, quoted strings, wrapped speech and actual prose immediately after excluded text. Do not claim complete Markdown support. |
 | 2 | Hard word checks can match exact organization names, literal uses, and technical vocabulary. | Build a false-positive corpus and test exact names and genuine terms alongside comparable generic filler. Change severity or scoping only when evidence supports it. |
 | 2 | Fragment and repeated-opener checks use length and punctuation as substitutes for meaning. | Compare true sentence fragments to valid short sentences, names and acronyms, and intentional repetition. |
 | 2 | Rules that inspect paragraph structure cannot reliably identify factual meaning or causal support through regex alone. | Keep semantic review in the guide and evaluate it with paired examples and a review checklist. |
@@ -62,6 +66,13 @@ These are findings from inspection of the checker at baseline commit `a68ae7ad54
 - The same-line code-span correction preserves columns and recognizes escaped opening backticks. Unmatched delimiters remain prose. No new dependencies, rule IDs, rule severities or JSON fields.
 - Added original paired examples for an accurate service name versus generic promotion, and duplicated verbs that make one event sound like two. These are editorial guidance; no new automatic word bans.
 - Retain the pending audit of false positives on established terminology, nested links, multi-line markup and intentional repetition. Comparison repositories are references only, not installed or executed.
+
+## January 2, 2027 review
+
+- All four established source revisions are unchanged. Added Unswell as a reference and linked source guidance on reporting change and a preprint on stylistic variation across genres.
+- Corrected same-line citation paths containing balanced parentheses, escaped punctuation or angle-delimited destinations. Keep visible label findings and preserve columns; an unclosed target or lone closing label bracket does not mask the following text. Existing CLI contract and hard-word rules unchanged.
+- Added a fictional count-versus-rate example and guidance on percentage-point changes. No new word bans.
+- Next tests: bounded same-paragraph wrapped direct quotations, unmatched quote controls, and context-specific term findings. Complex Markdown remains out of scope for the lightweight checker.
 
 ## Maintenance procedure
 

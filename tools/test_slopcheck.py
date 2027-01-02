@@ -140,6 +140,28 @@ class SlopcheckTests(unittest.TestCase):
                 self.assertEqual([f["col"] for f in found], columns)
                 self.assertEqual(len(slopcheck.mask_code_spans(text)), len(text))
 
+    def test_link_destinations_preserve_visible_text(self):
+        cases = (
+            ("Read [the filing](records/(draft)-delve.pdf) before Friday.", []),
+            ("Read [delve](records/(draft)-delve.pdf) before Friday.", [7]),
+            ("Read [the filing](records/(draft)-delve.pdf) then delve.", [51]),
+            ("Read [the filing](records/(draft)-delve.pdf then delve.", [35, 50]),
+            ("The visible text was x](records/delve.pdf).", [33]),
+            (r"Read [the filing](records/\)-delve.pdf) before Friday.", []),
+            ("Read [the filing](<records/(draft)-delve.pdf>) before Friday.", []),
+            ('Read [the filing](records/meeting.pdf "draft") before Friday.', []),
+            ("Read [the filing](records/(draft)-delve.pdf 'title') today.", []),
+            ("Read [the filing](records/(draft)-delve.pdf (title)) today.", []),
+            ("Read [the filing](records/(draft)-delve.pdf wrong) today.", [35]),
+            (r"Read \[the filing](records/delve.pdf) today.", [28]),
+            ("Read [the [filing]](records/(a(b(c)))-delve.pdf) today.", []),
+        )
+        for text, columns in cases:
+            with self.subTest(text=text):
+                findings = [f for f in errors(text) if f["rule"] == "banned-word"]
+                self.assertEqual([f["col"] for f in findings], columns)
+                self.assertEqual(len(slopcheck.mask_link_destinations(text)), len(text))
+
     def test_nested_fence_markers_do_not_close_code(self):
         for opener, inner, closer in (
             ("```python", "~~~", "```"),
@@ -195,6 +217,8 @@ class SlopcheckTests(unittest.TestCase):
             ("The team will delve into the accounts tomorrow.", 1, [15]),
             ("Run ``delve `marker` tail`` before lunch.", 0, []),
             ("Run `delve` then delve again.", 1, [18]),
+            ("Read [the filing](records/(draft)-delve.pdf) before Friday.", 0, []),
+            ("Read [delve](records/(draft)-delve.pdf) before Friday.", 1, [7]),
         ):
             with self.subTest(text=text):
                 result = subprocess.run(

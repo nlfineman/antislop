@@ -159,6 +159,10 @@ Find the actual action: who voted, filed, published, approved, or declined what?
 
 A range is useful when its endpoints describe a real span. Otherwise name the specific people, services, or decisions involved. Do not invent a scale to keep the construction.
 
+### A count presented as a rate
+
+Before writing that a share, rate or likelihood rose, check both the numerator and denominator. More approvals can coincide with a lower approval rate if applications rise faster. Distinguish a percentage-point change in a rate from a relative percentage change, and compare equivalent time periods and populations. Report the counts and denominators when they change the interpretation. Do not imply that a change caused an outcome unless the sources establish that relationship.
+
 ### Causal claims hiding in transitions
 
 "With the rollout, revenue surged." "As the company introduced the feature, retention improved."
