@@ -19,6 +19,7 @@ No dependencies beyond the Python 3 standard library.
 import argparse
 import json
 import re
+import string
 import sys
 
 ERROR, WARN = "error", "warn"
@@ -258,11 +259,104 @@ def mask_code_spans(line):
     return "".join(masked)
 
 
+def escaped_punctuation(line, i):
+    return (line[i] == "\\" and i + 1 < len(line)
+            and line[i + 1] in string.punctuation)
+
+
+def link_destination_end(line, start):
+    """Return the end of a recognized same-line link, or None."""
+    i, n = start, len(line)
+    while i < n and line[i] in " \t":
+        i += 1
+    if i < n and line[i] == "<":
+        i += 1
+        while i < n and line[i] != ">":
+            if escaped_punctuation(line, i):
+                i += 2
+            elif line[i] == "<":
+                return None
+            else:
+                i += 1
+        if i == n:
+            return None
+        i += 1
+    else:
+        depth = 0
+        while i < n:
+            ch = line[i]
+            if escaped_punctuation(line, i):
+                i += 2
+                continue
+            if ch in " \t":
+                break
+            if ord(ch) < 32 or ord(ch) == 127:
+                return None
+            if ch == "(":
+                depth += 1
+            elif ch == ")":
+                if depth == 0:
+                    return i + 1
+                depth -= 1
+            i += 1
+        if depth:
+            return None
+
+    # Optional title must be separated by whitespace. A malformed target
+    # is left visible, rather than masking unrelated prose.
+    before = i
+    while i < n and line[i] in " \t":
+        i += 1
+    if i < n and line[i] == ")":
+        return i + 1
+    if i == before or i == n or line[i] not in "\"'(":
+        return None
+    opener = line[i]
+    closer = ")" if opener == "(" else opener
+    i += 1
+    while i < n and line[i] != closer:
+        if escaped_punctuation(line, i):
+            i += 2
+        elif opener == "(" and line[i] == "(":
+            return None
+        else:
+            i += 1
+    if i == n:
+        return None
+    i += 1
+    while i < n and line[i] in " \t":
+        i += 1
+    return i + 1 if i < n and line[i] == ")" else None
+
+
+def mask_link_destinations(line):
+    """Mask recognized link destinations, not visible label text."""
+    masked = list(line)
+    labels = []
+    i = 0
+    while i < len(line):
+        if escaped_punctuation(line, i):
+            i += 2
+            continue
+        if line[i] == "[":
+            labels.append(i)
+        elif line[i] == "]" and labels:
+            labels.pop()
+            if line[i + 1:i + 2] == "(":
+                end = link_destination_end(line, i + 2)
+                if end is not None:
+                    masked[i:end] = " " * (end - i)
+                    i = end
+                    continue
+        i += 1
+    return "".join(masked)
+
+
 def mask_line(line):
     """Replace text that must not be checked with spaces, keeping columns."""
     line = mask_attribution(line)
     line = mask_code_spans(line)
-    line = re.sub(r"\]\([^)]*\)", blank, line)
+    line = mask_link_destinations(line)
     line = re.sub(r"https?://\S+", blank, line)
     line = re.sub(r'"[^"]*"', blank, line)
     line = re.sub(r"“[^”]*”", blank, line)
